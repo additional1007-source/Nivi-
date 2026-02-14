@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Nivii 💙</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  text-align: center;
+  overflow-x: hidden; /* allow vertical scroll */
+}
+
+/* Background Name */
+.background-name {
+  position: fixed;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 160px;
+  font-weight: 900;
+  color: rgba(0, 191, 255, 0.2);
+  text-shadow: 0 0 60px #00bfff;
+  letter-spacing: 20px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Glass Card */
+.container {
+  position: relative;
+  z-index: 2;
+  margin: 100px auto;
+  width: 90%;
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 40px;
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 40px rgba(0,0,0,0.6);
+}
+
+#text {
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+/* Floating Hearts */
+.heart {
+  position: fixed;
+  bottom: -50px;
+  color: #00bfff;
+  font-size: 20px;
+  animation: floatUp 8s linear infinite;
+  opacity: 0.8;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 0.8; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-name">NIVII</div>
+
+<div class="container">
+  <div id="text"></div>
+</div>
+
+<script>
+
+const lines = [
+"Happy Valentine's Day Babe 💙🫂",
+"",
+"I lovee youu as always nd forever ladddooo 💙🫀",
+"",
+"I m extremely sorry for everything thangom 🫂🤌🏻",
+"",
+"You are mah constant ♾️💝",
+"",
+"I lovee youu dii Mah lovable pondatiye 😭🫶🏻",
+"",
+"I hope you will achieve whatever you want,",
+"I wl be by your side at all odds and even,",
+"so pls don't worry Abt anything,",
+"I wl take Care of everything 💯🫂",
+"",
+"And remember one thing Nivii...",
+"",
+"You will always be my forever. 💙♾️"
+];
+
+let index = 0;
+
+function showLine() {
+  if (index < lines.length) {
+    document.getElementById("text").innerHTML += lines[index] + "<br>";
+    index++;
+    setTimeout(showLine, 1000);
+  }
+}
+
+showLine();
+
+/* Floating hearts */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💙";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  heart.style.animationDuration = Math.random() * 5 + 5 + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>
